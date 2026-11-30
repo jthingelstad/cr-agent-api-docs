@@ -20,7 +20,7 @@
     "audit:dependencies": "node scripts/audit-dependencies.mjs"
   },
   "devDependencies": {
-    "markdownlint-cli": "^0.50.0",
+    "markdownlint-cli": "^0.50.1",
     "prettier": "^3.10.1"
   },
   "overrides": {
