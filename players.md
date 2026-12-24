@@ -381,7 +381,7 @@ Read a battle's arena as context for the battle, never as the player's arena.
 | `unknown`          | Both All Random Princess modes (`All_Random_Princess` 72000501, `All_Random_Princess_Friendly` 72000519; 14,130 archived entries, June-September 2026). These battles disclose no deck: `cards` is `[]`. |
 | `quadDeckPick`     | 1v1 Duel friendlies (`72000314 Duel_1v1_Friendly`), player-created tournaments (`72000316 Duel_1v1_Tournament`) and the "Duel" event (`72000513 Competitive_Multideck`) — 4 decks brought per match      |
 
-**Known game mode IDs:**
+#### Known game mode IDs
 
 | ID       | Name                                                                                        |
 | -------- | ------------------------------------------------------------------------------------------- |
