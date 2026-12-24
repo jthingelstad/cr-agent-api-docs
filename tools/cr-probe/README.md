@@ -118,6 +118,9 @@ phantom season came from conflating.
 `captures/crprobe.db` (SQLite, gitignored). Every request and payload, with payloads content-addressed and deduplicated
 — polling every 10s yields mostly identical bodies.
 
-**This repo is public.** Captures hold real player tags and names, including opponents. They are gitignored by default;
-`--redact` replaces identity with stable pseudonyms so a capture can be cited as evidence without publishing people.
-Redaction is stable, so a repeated player is still visibly the same player.
+**This repo is public.** Captures hold real player tags and names, including opponents. They are gitignored by default.
+`--redact` replaces the value of every `tag` and `name` key in the stored payloads with a stable pseudonym, so a
+repeated player is still visibly the same player. That is all it does. It leaves the request path and URL (which carry
+the clan or player tag you asked for), identity under any other key (a `*Tag` key, for example), and the recorded
+events, whose `from` and `to` values are taken from the unredacted response. A redacted capture is therefore not yet
+safe to publish as it stands: check those three places before citing one.

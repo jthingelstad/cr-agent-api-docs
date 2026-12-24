@@ -200,7 +200,8 @@ def watch(paths, interval, duration, field, key_file, key_name, human):
 @click.option("--for", "duration", default=0.0,
               help="Seconds to record; 0 runs until interrupted.")
 @click.option("--redact", is_flag=True,
-              help="Pseudonymise player and clan identity in stored payloads.")
+              help="Pseudonymise `tag` and `name` values in stored payloads. Paths, "
+                   "other keys and recorded events are left as they are.")
 @click.option("--db", type=click.Path(), default=None, help="Capture database path.")
 @with_key_options
 @click.option("-H", "--human", is_flag=True)
