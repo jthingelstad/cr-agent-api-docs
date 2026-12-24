@@ -179,6 +179,7 @@ with `At least one filtering parameter must exist`. `type`/`detail` were not obs
 - `levelCap` sets the max card level allowed — all observed tournaments had `levelCap: 11`
 - `firstPlaceCardPrize` was always 0 in observations — may be a legacy field
 - `preparationDuration` and `duration` are in seconds (e.g. 3600 = 1 hour, 14400 = 4 hours)
-- `gameMode.id` values observed: 72000013, 72000194 — meaning varies; `name` field is absent in tournament context
+- `gameMode.id` values observed: 72000009, 72000013, 72000194 — meaning varies; `name` field is absent in tournament
+  context
 - For ended tournaments, `startedTime` and `endedTime` are both reliably present alongside full `membersList` with final
   scores/ranks
