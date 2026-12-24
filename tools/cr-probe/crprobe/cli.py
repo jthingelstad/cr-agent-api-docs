@@ -56,7 +56,8 @@ def _client(key_file: tuple[str, ...], key_name: str | None, *, quiet: bool = Fa
     if not candidates:
         raise click.ClickException(
             "no API key found. Pass --key-file pointing at a .env (or any file) "
-            "that holds one; the variable name does not matter."
+            "that holds one. A Supercell key is recognised under any name; a value "
+            "that is not JWT-shaped needs a Clash Royale name or --key-name."
         )
     problems = []
     for candidate in candidates:
@@ -76,7 +77,8 @@ key_options = [
                  help="File holding an API key. The variable name is detected; "
                       "repeatable. Point it at the .env of whatever you are debugging."),
     click.option("--key-name", default=None,
-                 help="Use only this variable name, when a file holds several."),
+                 help="Use only this variable name, when a file holds several. Also the "
+                      "only way to use a generically named one (API_KEY, TOKEN)."),
 ]
 
 

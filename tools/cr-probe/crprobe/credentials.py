@@ -1,7 +1,7 @@
 """Finding a usable Clash Royale API key without being told its name.
 
 The point is that you can hand this the .env of whatever you are debugging --
-`--key-file ~/Projects/clash-royale/elixir-mcp/.env` -- and probe with the SAME credential
+`--key-file ../../../elixir-mcp/.env` -- and probe with the SAME credential
 that service uses, IP binding and all. "Works for me but not for the service"
 is otherwise very hard to answer.
 
@@ -28,7 +28,10 @@ import jwt
 from dotenv import dotenv_values
 
 # Values whose NAME suggests a key, used only when the value is not JWT-shaped.
-_NAME_HINT = re.compile(r"(CR|CLASH|ROYALE|SUPERCELL).*(KEY|TOKEN)|^(API_)?(KEY|TOKEN)$", re.I)
+# A generic name (API_KEY, KEY, TOKEN, API_TOKEN) is deliberately NOT a hint: it
+# is some other service's secret far more often than ours, and every candidate
+# is sent to the API as a Bearer token. `--key-name` is how to use one anyway.
+_NAME_HINT = re.compile(r"(CR|CLASH|ROYALE|SUPERCELL).*(KEY|TOKEN)", re.I)
 
 # A .env is a junk drawer: AWS, GitHub and Discord secrets all match "KEY" or
 # "TOKEN" too. Probing them wastes an API call each and produces a wall of 403s
@@ -42,12 +45,42 @@ _NOT_OURS = re.compile(
 
 # Files searched when none are given. Ordered by how likely they are to hold a
 # key that works from THIS machine rather than from deployed infrastructure.
-DEFAULT_KEY_FILES = (
-    "~/Projects/clash-royale/drop.poapkings.com/.env",
-    "~/Projects/clash-royale/elixir-mcp/.env",
-    "~/Projects/clash-royale/cr-agent-api-docs/.env",
-    "./.env",
-)
+# The sibling projects sit beside this repo, so they are found relative to it.
+REPO_ROOT = Path(__file__).resolve().parents[3]
+SIBLING_PROJECTS = ("drop.poapkings.com", "elixir-mcp")
+
+
+def _main_checkout(repo_root: Path) -> Path:
+    """The checkout whose siblings to search.
+
+    In a linked git worktree `.git` is a file pointing into the main checkout's
+    `.git/worktrees/<name>`. A worktree has no sibling projects (and no .env) of
+    its own, so follow the pointer back to the checkout that does.
+    """
+    dot_git = repo_root / ".git"
+    if dot_git.is_file():
+        try:
+            pointer = dot_git.read_text().strip()
+        except OSError:
+            return repo_root
+        if pointer.startswith("gitdir:"):
+            gitdir = Path(pointer.removeprefix("gitdir:").strip())
+            if gitdir.parent.name == "worktrees" and gitdir.parent.parent.name == ".git":
+                return gitdir.parent.parent.parent
+    return repo_root
+
+
+def default_key_files(repo_root: Path | None = None) -> tuple[str, ...]:
+    """Where to look when no --key-file is given: siblings, this repo, then cwd."""
+    root = _main_checkout(repo_root or REPO_ROOT)
+    return (
+        *(str(root.parent / project / ".env") for project in SIBLING_PROJECTS),
+        str(root / ".env"),
+        "./.env",
+    )
+
+
+DEFAULT_KEY_FILES = default_key_files()
 
 
 @dataclass
@@ -142,18 +175,21 @@ def _read_pairs(path: Path) -> list[tuple[str, str]]:
     except OSError:
         return []
 
-    # A file holding nothing but the token is a perfectly reasonable thing to
-    # be handed, and has no variable name to report.
-    stripped = text.strip()
-    if stripped and "=" not in stripped and "\n" not in stripped:
-        return [("(file contents)", stripped)]
-
+    # Before the bare-token check: minified JSON is one line too.
     if path.suffix == ".json":
         try:
             data = json.loads(text)
         except ValueError:
             return []
+        if not isinstance(data, dict):
+            return []
         return [(k, v) for k, v in data.items() if isinstance(v, str)]
+
+    # A file holding nothing but the token is a perfectly reasonable thing to
+    # be handed, and has no variable name to report.
+    stripped = text.strip()
+    if stripped and "=" not in stripped and "\n" not in stripped:
+        return [("(file contents)", stripped)]
 
     return [(k, v) for k, v in dotenv_values(path).items() if v]
 
@@ -186,7 +222,10 @@ def discover(key_files: tuple[str, ...] = (), *, name: str | None = None) -> lis
             if claims is not None and not _looks_supercell_claims(claims):
                 # A JWT from some other service; not worth an API call.
                 continue
-            if claims is None and (not _NAME_HINT.search(var) or _NOT_OURS.search(var)):
+            if claims is None and not name and (
+                    not _NAME_HINT.search(var) or _NOT_OURS.search(var)):
+                # Not JWT-shaped and not named by the caller: only a name that
+                # says Clash Royale is worth sending anywhere.
                 continue
             seen.add(value)
             candidates.append(Candidate(source, var, value, claims))
