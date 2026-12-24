@@ -27,11 +27,11 @@ Used by `GET /leaderboard/{leaderboardId}`.
 
 ```json
 {
-  "tag": "#PU9RCVYUG",
-  "name": "FJ21",
+  "tag": "#09PYLQGRJ",
+  "name": "PlayerTen",
   "rank": 1,
   "score": 4047,
-  "clan": { "tag": "#GP8292Y8", "name": "Miyake YT", "badgeId": 16000054 }
+  "clan": { "tag": "#0LQGRJCU", "name": "Placeholder Clan", "badgeId": 16000054 }
 }
 ```
 

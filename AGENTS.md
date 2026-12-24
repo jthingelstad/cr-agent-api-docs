@@ -42,6 +42,10 @@ This repository is an agent-first reference for the public Clash Royale API.
 - Do not equate all activity with Trophy Road. Ranked / Path of Legend, Clan Wars, events, tournaments, 2v2, and side
   modes have distinct API signals.
 - Do not add notes about specific downstream consumers of this repo.
+- No real player, clan or player-created tournament tags or names in examples or prose. The only real ones allowed are
+  the player King Thing `#20JJJ2CCRU` and the clan POAP KINGS `#J2RGCRVG`. Event tags and other ids of game objects are
+  facts about the game and stay. Invent a tag from the tag alphabet `0289PYLQGRJCUV`, starting `#0`, and give it a plain
+  name such as "Example Clan".
 - Prefer a measurement to a memory. State what was observed, when, and against which clan or player; say "observed
   August 2026", not "usually".
 - Where a value was bounded rather than measured exactly — anything derived from polling — write the bounds. Claiming a

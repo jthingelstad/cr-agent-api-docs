@@ -26,11 +26,11 @@ Search tournaments by name.
 
 ```json
 {
-  "tag": "#2GP0RGGU",
+  "tag": "#0JCUV289",
   "type": "open",
   "status": "inProgress",
-  "creatorTag": "#822GUJ92L",
-  "name": "a a a clash elite a a b 1",
+  "creatorTag": "#0CUV289PY",
+  "name": "Example Tournament",
   "levelCap": 11,
   "firstPlaceCardPrize": 0,
   "capacity": 74,
@@ -79,11 +79,11 @@ Get full tournament details.
 
 ```json
 {
-  "tag": "#2RG0GRJ0U",
-  "name": "ziikadaBalada",
+  "tag": "#0UV289PYL",
+  "name": "PlayerSeven",
   "score": 8,
   "rank": 2,
-  "clan": { "tag": "#GC02QYJ", "name": "MaLibu JJ", "badgeId": 16000163 }
+  "clan": { "tag": "#0V289PY", "name": "Test Clan", "badgeId": 16000163 }
 }
 ```
 

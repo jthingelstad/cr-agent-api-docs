@@ -38,7 +38,7 @@ total locations: 8 regions plus 254 countries.
 ## PlayerClan
 
 ```json
-{ "tag": "#GP8292Y8", "name": "Miyake YT", "badgeId": 16000054 }
+{ "tag": "#0LQGRJCU", "name": "Placeholder Clan", "badgeId": 16000054 }
 ```
 
 Used in:

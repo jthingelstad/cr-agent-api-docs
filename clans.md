@@ -41,8 +41,8 @@ Get full clan info including member list, scores, description, badge.
 
 ```json
 {
-  "tag": "#UL2V9QRG0",
-  "name": "raquaza",
+  "tag": "#0289PYLQG",
+  "name": "PlayerEight",
   "role": "coLeader",
   "lastSeen": "20260309T125029.000Z",
   "expLevel": 66,
@@ -127,8 +127,8 @@ Observed in live payloads (7,139 reads, 33 clans, March-September 2026):
 
 ```json
 {
-  "tag": "#RCCY80VG2",
-  "name": "Ram",
+  "tag": "#089PYLQGR",
+  "name": "PlayerNine",
   "fame": 0,
   "repairPoints": 0,
   "boatAttacks": 0,
@@ -233,11 +233,11 @@ across 40 log entries sampled April 2026.
   | clan (country)      | S134 weeks | S135 weeks          | S136 week 0 |
   | ------------------- | ---------- | ------------------- | ----------- |
   | `#J2RGCRVG` (US)    | `093005Z`  | `093404Z`-`093406Z` | `093805Z`   |
-  | `#9U82JJ0Y` (US)    | -          | `094404Z`-`094407Z` | `093906Z`   |
-  | `#8PLQ9JCP` (Japan) | `094304Z`  | `094803Z`-`094843Z` | `094706Z`   |
-  | `#L9VRJ` (Spain)    | `095404Z`  | `095404Z`-`095604Z` | `094406Z`   |
-  | `#YUJUG0QL` (Japan) | -          | `095504Z`-`095506Z` | `094725Z`   |
-  | `#8UJ2UUJ8` (Italy) | -          | `095505Z`-`095844Z` | `094637Z`   |
+  | `#0U2P8YQ9` (US)    | -          | `094404Z`-`094407Z` | `093906Z`   |
+  | `#0C8L2GP9` (Japan) | `094304Z`  | `094803Z`-`094843Z` | `094706Z`   |
+  | `#0Q2YC` (Spain)    | `095404Z`  | `095404Z`-`095604Z` | `094406Z`   |
+  | `#0J9R8V2L` (Japan) | -          | `095504Z`-`095506Z` | `094725Z`   |
+  | `#0G2C9Y8P` (Italy) | -          | `095505Z`-`095844Z` | `094637Z`   |
 
   Every observed slot falls in the `09:30Z`-`10:00Z` band before the policy hour. A multi-clan consumer therefore has
   two honest choices: follow the policy grid (10:00Z) for every clan and accept that a battle in a clan's own
