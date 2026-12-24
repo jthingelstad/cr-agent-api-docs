@@ -117,8 +117,8 @@ Get trophy leaderboard for clans in a location.
 
 ```json
 {
-  "tag": "#9LGR9PYY",
-  "name": "War Knights",
+  "tag": "#0PYLQGRJ",
+  "name": "Example Clan",
   "rank": 1,
   "previousRank": 1,
   "location": { "id": 57000249, "name": "United States", "isCountry": true, "countryCode": "US" },
@@ -168,12 +168,12 @@ Get Path of Legend player rankings for a location (current season).
 
 ```json
 {
-  "tag": "#99GU92P0",
-  "name": "TT-shadow.cr29",
+  "tag": "#0QGRJCUV",
+  "name": "Example Player",
   "expLevel": 78,
   "eloRating": 2247,
   "rank": 1,
-  "clan": { "tag": "#R99R8G8J", "name": "Skyline", "badgeId": 16000134 }
+  "clan": { "tag": "#0YLQG289", "name": "Demo Clan", "badgeId": 16000134 }
 }
 ```
 
@@ -295,8 +295,8 @@ Get top Path of Legend player rankings for a specific season.
 ```json
 {
   "items": [
-    { "tag": "#G9YV9GR8R", "name": "Mohamed Light", "expLevel": 70, "eloRating": 3874, "rank": 1, "clan": { ... } },
-    { "tag": "#U8RYGC8GU", "name": "Polaris✨DEE", "expLevel": 57, "eloRating": 3844, "rank": 2, "clan": { ... } }
+    { "tag": "#0GRJCUV28", "name": "Sample Player", "expLevel": 70, "eloRating": 3874, "rank": 1, "clan": { ... } },
+    { "tag": "#0RJCUV289", "name": "Demo Player", "expLevel": 57, "eloRating": 3844, "rank": 2, "clan": { ... } }
   ]
 }
 ```

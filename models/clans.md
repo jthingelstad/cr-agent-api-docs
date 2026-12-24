@@ -38,8 +38,8 @@ Used by `memberList` and `GET /clans/{clanTag}/members`.
 
 ```json
 {
-  "tag": "#UL2V9QRG0",
-  "name": "raquaza",
+  "tag": "#0289PYLQG",
+  "name": "PlayerEight",
   "role": "coLeader",
   "lastSeen": "20260309T125029.000Z",
   "expLevel": 66,

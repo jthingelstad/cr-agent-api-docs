@@ -185,8 +185,8 @@ week carries a real `finishTime`. Note the labelling trap: the API keeps reporti
 
 ```json
 {
-  "tag": "#RCCY80VG2",
-  "name": "Ram",
+  "tag": "#089PYLQGR",
+  "name": "PlayerNine",
   "fame": 0,
   "repairPoints": 0,
   "boatAttacks": 0,

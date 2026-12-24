@@ -21,8 +21,8 @@ Used by:
 
 ```json
 {
-  "tag": "#9LGR9PYY",
-  "name": "War Knights",
+  "tag": "#0PYLQGRJ",
+  "name": "Example Clan",
   "rank": 1,
   "previousRank": 1,
   "location": { "id": 57000249, "name": "United States", "isCountry": true, "countryCode": "US" },
@@ -55,12 +55,12 @@ Used by:
 
 ```json
 {
-  "tag": "#99GU92P0",
-  "name": "TT-shadow.cr29",
+  "tag": "#0QGRJCUV",
+  "name": "Example Player",
   "expLevel": 78,
   "eloRating": 2247,
   "rank": 1,
-  "clan": { "tag": "#R99R8G8J", "name": "Skyline", "badgeId": 16000134 }
+  "clan": { "tag": "#0YLQG289", "name": "Demo Clan", "badgeId": 16000134 }
 }
 ```
 
