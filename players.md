@@ -712,6 +712,8 @@ Observed error bodies are usually `{ reason, message? }`. `message` may be absen
 - `progress` keys should be treated as opaque identifiers, not a stable enum. Parse the nested values, not the key
   naming pattern.
 - `battleTime` format is `YYYYMMDDTHHmmss.sssZ` — parse carefully, no dashes or colons
+- `battleTime` carries real milliseconds since about 2026-12-01 (always `.000Z` before); see
+  [Datetime Format](index.md#datetime-format)
 - `leagueStatistics.currentSeason` has no `id` field (it's the current season)
 - **2v2 battles:** `team` and `opponent` each contain 2 entries instead of 1
 - **Battle winner detection:** Apply the explicit precedence above: `boatBattleWon` -> `trophyChange` -> crowns ->

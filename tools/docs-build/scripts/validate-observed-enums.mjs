@@ -170,6 +170,9 @@ const OBSERVED_CLAIMS = [
   ["cards.md", "all 123 standard cards matched", "the form bit field corroborated by icon assets (2026-09-09)"],
   ["models/players.md", "14,000", "the real Trophy Road ceiling"],
   ["clans.md", "19691231T235959.000Z", "the epoch-zero finishTime sentinel"],
+  ["clans.md", "`clanScore + trophyChange`", "log clanScore is the going-in figure (2026-12-24)"],
+  ["index.md", "has carried real milliseconds since", "battleTime milliseconds are not always zero (2026-12-24)"],
+  ["players.md", "carries real milliseconds since", "battleTime milliseconds are not always zero (2026-12-24)"],
   [
     "clans.md",
     "`finishTime` is a war-day close",

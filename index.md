@@ -58,6 +58,10 @@ All datetime strings use: `YYYYMMDDTHHmmss.sssZ` (no dashes or colons)
 
 Example: `20260309T135844.000Z`
 
+Do not assume the milliseconds are zero. `battleTime` in the battle log always ended `.000Z` until about 2026-12-01 and
+has carried real milliseconds since (for example `.053Z`, `.719Z`, seen 2026-12-24). A cursor kept to the whole second
+sorts before the battle it came from, so compare at full precision.
+
 ### Error Responses
 
 Error bodies are not fully consistent. `reason` is always present in observed responses, `message` is present on many
