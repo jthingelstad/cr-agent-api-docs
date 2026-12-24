@@ -300,6 +300,25 @@ activities, and monetization guidelines.
 
 ---
 
+## Recipes and Tools
+
+Recipes are short procedures for one job each:
+
+- [recipes/handle-pagination.md](recipes/handle-pagination.md): walk a paginated endpoint with `after` cursors
+- [recipes/detect-battle-winner.md](recipes/detect-battle-winner.md): decide who won a battle-log entry
+- [recipes/normalize-card-levels.md](recipes/normalize-card-levels.md): compare card levels across rarities
+- [recipes/interpret-evolution-level.md](recipes/interpret-evolution-level.md): read `evolutionLevel` in each context
+- [recipes/verify-a-claim.md](recipes/verify-a-claim.md): check a rule against the live API before writing it down
+- [recipes/observe-a-boundary.md](recipes/observe-a-boundary.md): record a war week close or a season roll as it happens
+
+Machine-readable routing and the tooling:
+
+- [data/endpoints.json](data/endpoints.json): every endpoint with its status, response shape and quirks
+- [tools/cr-probe/README.md](tools/cr-probe/README.md): `crprobe`, the tool that calls, watches and records the live API
+- [tools/docs-build/AUDIT.md](tools/docs-build/AUDIT.md): the dependency audit policy for the docs build
+
+---
+
 ## Cross-Reference Notes
 
 - **Global tournaments → location rankings:** Use `tournamentTag` from `/globaltournaments` with
