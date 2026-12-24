@@ -70,11 +70,17 @@ Remember that Clash Royale tags must be URL-encoded in paths:
 - [events.md](events.md): current live events
 - [challenges.md](challenges.md): undocumented challenge endpoint status
 - [game-modes.md](game-modes.md): gameplay-mode context and API observability notes
+- [deck-archetypes.md](deck-archetypes.md): how players name decks, with a source per fact
 - [wiki-api-crosswalk.md](wiki-api-crosswalk.md): wiki concept to API doc crosswalk
 - [models.md](models.md): shared response model router
 - [models/](models/): focused model reference files
+- [recipes/](recipes/): short procedures, such as pagination, card-level normalization and verifying a claim
+- [data/endpoints.json](data/endpoints.json): machine-readable endpoint routing and quirks
 - [data/wiki-api-crosswalk.json](data/wiki-api-crosswalk.json): machine-readable wiki/API crosswalk
 - [data/game-modes.json](data/game-modes.json): machine-readable mode taxonomy for agent routing
+- [data/card-roles.json](data/card-roles.json): machine-readable win conditions, bait units and bridge partners
+- [data/deck-aliases.json](data/deck-aliases.json): machine-readable community deck names and what they resolve to
+- [tools/cr-probe/](tools/cr-probe/): `crprobe`, the tool that calls, watches and records the live API
 - [fan-content-policy.md](fan-content-policy.md): Supercell fan content constraints
 
 ## Status
