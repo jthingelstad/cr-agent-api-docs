@@ -64,6 +64,39 @@ const OBSERVED_GAME_MODES = [
   [72000534, "Crazy_Arena_Blackout"],
   [72000535, "Crazy_Arena_PowerSurge"],
   [72000536, "Chaos_1v1_MegaDraft_S3"],
+  // The rest of the "Known game mode IDs" table in players.md, guarded 2026-12-24 so that every row is
+  // covered. These rows carry no "observed" date in the table; they are guarded as documented IDs.
+  [72000005, "DraftMode"],
+  [72000006, "Ladder"],
+  [72000007, "Friendly"],
+  [72000009, "Tournament"],
+  [72000014, "TeamVsTeam"],
+  [72000031, "Overtime_Friendly"],
+  [72000032, "TripleElixir_Friendly"],
+  [72000042, "PickMode"],
+  [72000050, "Touchdown_Draft"],
+  [72000062, "TripleElixir_Ladder"],
+  [72000065, "Showdown_Friendly"],
+  [72000070, "RampUpElixir_Ladder"],
+  [72000071, "Rage_Friendly"],
+  [72000073, "Rage_Ladder"],
+  [72000087, "ClassicDecks_Friendly"],
+  [72000091, "Heist_Friendly"],
+  [72000194, "Draft_Competitive"],
+  [72000232, "7xElixir_Friendly"],
+  [72000254, "MirrorDeck_Friendly"],
+  [72000261, "7xElixir_Ladder"],
+  [72000266, "ClanWar_BoatBattle"],
+  [72000267, "CW_Duel_1v1"],
+  [72000268, "CW_Battle_1v1"],
+  [72000314, "Duel_1v1_Friendly"],
+  [72000321, "Touchdown_ClanWar"],
+  [72000450, "Ranked1v1_NewArena"],
+  [72000464, "Ranked1v1_NewArena2"],
+  [72000469, "DraftMode_Princess"],
+  [72000474, "Challenge_AllCards_EventDeck_NoSet"],
+  [72000502, "Crazy_Arena"],
+  [72000503, "FloodHounds_Draft"],
 ];
 
 // Ranked `leagueNumber` to league name since the July 2025 update, one row each in game-modes.md's
@@ -100,6 +133,11 @@ const OBSERVED_CLAIMS = [
   ["models/players.md", "is one image per badge and tier", "a badge icon per level, observed 2026-11-17"],
   ["models/players.md", "`MegaDraftLeagueBadge`", "the <Mode>LeagueBadge family, observed 2026-11-17"],
   ["models/players.md", "`progress` equals `level`, and `target` is `level + 1`", "Mastery progress is its level, observed 2026-11-17"],
+  ["models/players.md", "`TouchdownLeagueBadge`", "the second <Mode>LeagueBadge, observed 2026-11-17"],
+  ["models/players.md", "tiered with `maxLevel` 2", "league badges cap at level 2, observed 2026-11-17"],
+  ["models/players.md", "**`BattleWins`:** `progress` equals the profile's top-level `wins`", "BattleWins progress is wins, observed 2026-11-17"],
+  ["models/players.md", "**`ClanDonations`:** `progress` equals the profile's `totalDonations`", "ClanDonations progress is totalDonations, observed 2026-11-17"],
+  ["models/players.md", "**`YearsPlayed`:** `maxLevel` 11", "YearsPlayed caps at level 11, observed 2026-11-17"],
   ["models/leaderboards.md", "`name` - string or `null`", "leaderboard metadata name nullability observed 2026-09-14"],
   ["models/leaderboards.md", "15 explicit null names", "the 30-board metadata survey observed 2026-09-14"],
   [
@@ -250,6 +288,28 @@ const players = read("players.md");
 for (const [id, name] of OBSERVED_GAME_MODES) {
   if (!players.includes(`| ${id} | ${name}`)) {
     failures.push(`players.md: observed game mode ${id} (${name}) is no longer documented`);
+  }
+}
+
+// The other direction: every row of the "Known game mode IDs" table must be guarded above, so an ID
+// added to the table cannot later be dropped without this file saying so.
+const afterModeHeading = players.split(/^#+ Known game mode IDs$/m)[1] ?? "";
+const tableModeIds = [];
+for (const line of afterModeHeading.split("\n")) {
+  if (line.startsWith("|")) {
+    const id = line.match(/^\| (\d{8}) \|/);
+    if (id) tableModeIds.push(Number(id[1]));
+  } else if (line.trim() !== "") {
+    break; // the first prose line: the table has ended, or was never there
+  }
+}
+if (tableModeIds.length === 0) {
+  failures.push('players.md: the "Known game mode IDs" heading and its table are gone');
+}
+const guardedModeIds = new Set(OBSERVED_GAME_MODES.map(([id]) => id));
+for (const id of tableModeIds) {
+  if (!guardedModeIds.has(id)) {
+    failures.push(`players.md: game mode ${id} is in the "Known game mode IDs" table but not guarded here`);
   }
 }
 
