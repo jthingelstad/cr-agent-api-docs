@@ -23,12 +23,17 @@ You do not tell it the variable name. Point it at whatever file the thing you ar
 value is the key:
 
 ```sh
-uv run crprobe keys --key-file ~/Projects/clash-royale/elixir-mcp/.env --human
+uv run crprobe keys --key-file ../../../elixir-mcp/.env --human
 ```
 
 Supercell keys are JWTs, so a candidate is identified by its claims rather than guessed from its name; other services'
 secrets are ruled out, and a live call is the final arbiter. Key values are never printed or stored — candidates are
 reported as `file:VARNAME`.
+
+A value that is not JWT-shaped is tried only when its name says Clash Royale (`CR_API_KEY`, `SUPERCELL_TOKEN`). A
+generic `API_KEY`, `KEY`, `TOKEN` or `API_TOKEN` is never tried on its own, because every candidate is sent to the API
+as a Bearer token and that name usually belongs to another service; pass `--key-name API_KEY` to use one. With no
+`--key-file`, the `.env` of the sibling projects beside this repo, this repo's own `.env` and `./.env` are searched.
 
 `keys` also reports the token's IP allowlist against this machine's address, which answers the question that wastes the
 most time here: **is the key wrong, or is it simply allowlisted for a different network?** A `403` with an IP in the
