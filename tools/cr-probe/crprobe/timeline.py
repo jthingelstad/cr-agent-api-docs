@@ -49,6 +49,10 @@ def windows(events: list[dict]) -> list[dict]:
         path, to = event["path"], event.get("to")
         bounds = event.get("between") or {}
         if to != 200:
+            # A change from one non-200 to another (404, a network failure,
+            # 404 again) is the same window; reopening it would move its start.
+            if path in open_state:
+                continue
             open_state[path] = {
                 "path": path,
                 "status": to,

@@ -56,3 +56,18 @@ def test_poll_errors_survive_into_the_timeline():
     events = [{"kind": "poll_error", "path": "/race", "at": B, "error": "timeout"}]
 
     assert timeline.build(events)[0]["kind"] == "poll_error"
+
+
+def test_a_blip_inside_a_window_does_not_restart_it():
+    """404, a network failure (status 0), 404 again: one window, from the first 404."""
+    e, f = "2026-10-05T10:03:00.000000Z", "2026-10-05T10:03:15.000000Z"
+    g, h = "2026-10-05T10:03:30.000000Z", "2026-10-05T10:03:45.000000Z"
+    events = [status("/race", 200, 404, A, B), status("/race", 404, 0, e, f),
+              status("/race", 0, 404, g, h), status("/race", 404, 200, C, D)]
+
+    (window,) = timeline.windows(events)
+
+    assert window["status"] == 404
+    assert window["began_after"] == A and window["began_by"] == B
+    assert window["ended_after"] == C and window["ended_by"] == D
+    assert window["duration_bounds"] == {"at_least_seconds": 525, "at_most_seconds": 555}
