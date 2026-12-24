@@ -21,10 +21,19 @@ for await (const file of glob("**/*.{md,txt}", {
 // shell example is not taken for a heading. Explicit <a id> / <a name> count.
 const anchorCache = new Map();
 
+// Tags are removed until none is left, so a tag that only appears once an
+// inner one is gone ("<scr<b>ipt>") is removed too.
+function stripTags(text) {
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]+>/g, "");
+  } while (text !== previous);
+  return text;
+}
+
 function slugify(heading) {
-  return heading
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/<[^>]+>/g, "")
+  return stripTags(heading.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1"))
     .replace(/[`*]/g, "")
     .trim()
     .toLowerCase()
