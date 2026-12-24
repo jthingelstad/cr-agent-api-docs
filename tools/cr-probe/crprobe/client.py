@@ -7,6 +7,7 @@ every call site.
 
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass
 from urllib.parse import quote, urlsplit, urlunsplit
@@ -78,6 +79,27 @@ def normalize_path(path: str) -> str:
     return BASE_URL + head + (sep + query if sep else "")
 
 
+RETRY_AFTER_DEFAULT = 5.0
+RETRY_AFTER_CAP = 60.0
+
+
+def _retry_after_seconds(value) -> float:
+    """Seconds to wait on a 429, from a header that may be anything.
+
+    Retry-After may be delta-seconds or an HTTP-date. Only the first is used;
+    a date, junk or a negative number falls back to the default, and a long
+    wait is capped so one response cannot stall a watch across the moment it
+    was started to observe.
+    """
+    try:
+        seconds = float(value)
+    except (TypeError, ValueError):
+        return RETRY_AFTER_DEFAULT
+    if not math.isfinite(seconds) or seconds < 0:
+        return RETRY_AFTER_DEFAULT
+    return min(seconds, RETRY_AFTER_CAP)
+
+
 class Client:
     """Requests session bound to one credential, with retry on transient failure."""
 
@@ -111,7 +133,7 @@ class Client:
             except ValueError:
                 body = raw.text
             if raw.status_code == 429 and attempt < retries:
-                time.sleep(float(raw.headers.get("Retry-After", 5)))
+                time.sleep(_retry_after_seconds(raw.headers.get("Retry-After")))
                 continue
             return Response(raw.status_code, body, elapsed, url, self.key_label)
         return Response(0, None, 0, url, self.key_label, error=last_error)

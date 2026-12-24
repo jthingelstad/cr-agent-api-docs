@@ -89,6 +89,34 @@ def test_rate_limit_is_waited_out_using_the_servers_own_hint(monkeypatch):
     assert response.status == 429
 
 
+@pytest.mark.parametrize("header, expected", [
+    ("Wed, 21 Oct 2026 07:28:00 GMT", 5.0),
+    ("soon", 5.0),
+    ("-3", 5.0),
+    ("nan", 5.0),
+    ("3600", 60.0),
+    (None, 5.0),
+], ids=["http-date", "junk", "negative", "nan", "huge", "absent"])
+def test_retry_after_is_parsed_defensively_and_capped(monkeypatch, header, expected):
+    slept: list[float] = []
+
+    class Limited:
+        status_code = 429
+        headers = {} if header is None else {"Retry-After": header}
+        text = "{}"
+
+        def json(self):
+            return {"reason": "tooManyRequests"}
+
+    monkeypatch.setattr(requests.Session, "get", lambda *a, **k: Limited())
+    monkeypatch.setattr("time.sleep", lambda s: slept.append(s))
+
+    response = Client("t", "k").get("/x", retries=1)
+
+    assert slept == [expected]
+    assert response.status == 429
+
+
 def test_non_json_body_does_not_crash_the_watch(monkeypatch):
     """Gateways return HTML error pages; that must not end a four-hour run."""
 
