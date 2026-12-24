@@ -1,5 +1,6 @@
 .env
 node_modules/
+.DS_Store
 
 # crprobe capture archive: real player tags and names, and this repo is public.
 captures/
