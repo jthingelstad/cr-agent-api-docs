@@ -208,6 +208,10 @@ The embedded clan object is the full `RiverRaceClan` shape (see [models/river-ra
 `periodPoints` and `clanScore` are always present on every standings entry. Both were observed on 200 of 200 standings
 across 40 log entries sampled April 2026.
 
+`clanScore` in a log standing is the clan's war trophies **going into** that race, before `trophyChange` is applied.
+Next week's entry carries `clanScore + trophyChange`. Verified 2026-12-24 by following clans through consecutive entries
+of the log. To report war trophies at the end of a week, add the two.
+
 - `seasonId` is a sequential integer (e.g. 127, 128, 129, 130) — NOT the YYYY-MM format used for league seasons
 - **`seasonId` is ABSENT from the live `currentriverrace` payload** — it appears only in `riverracelog` items. Anything
   reading the live race must derive the season itself, which makes the boundary rules below load-bearing rather than
