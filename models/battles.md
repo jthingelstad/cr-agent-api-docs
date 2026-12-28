@@ -311,7 +311,7 @@ Conditional notes:
   towers can appear as `0` (`[0, 0]`, `[0, n]`) and length-1 arrays also occur, so array length is not a tower count
   there. See [Duel Rounds](#duel-rounds).
 - `startingTrophies` appears on PvP, Path of Legend, river race PvP, river race duel, friendly, and clanmate battles.
-- `trophyChange` appears only on PvP and Path of Legend battles.
+- `trophyChange` appears on PvP, Path of Legend and `trail` Ladder battles.
 - `globalRank` is present on all battles and is null unless the player is globally ranked.
 - `supportCards` is always an array and may be empty.
 - `cards` can also be empty (`[]`): the API discloses no deck for the All Random Princess modes

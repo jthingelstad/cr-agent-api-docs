@@ -93,7 +93,7 @@ Get the clan's active river race state.
 | `periodType`   | string        | Observed: `training`, `warDay`, `colosseum` (see notes)                                                                                                           |
 | `clan`         | RiverRaceClan | This clan's data (see below)                                                                                                                                      |
 | `clans`        | array         | All 5 clans in the race                                                                                                                                           |
-| `periodLogs`   | array         | Historical period data for current race; no key at all on a fresh race (never `[]`), until the first war day closes                                               |
+| `periodLogs`   | array         | Closed days of the whole season so far, not only this week; no key at all on a fresh race (never `[]`), until the first war day closes                            |
 
 Note: `collectionEndTime` and `warEndTime` are not sent. None of 7,139 live payloads from 33 clans, March-September
 2026, carried either, across every period type (4,768 `warDay`, 872 `colosseum`, 1,499 `training`). The API gives no

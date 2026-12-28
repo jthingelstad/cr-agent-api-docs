@@ -91,7 +91,7 @@
       "responseShape": "object",
       "pagination": false,
       "status": "active",
-      "quirks": ["tag_path_param_must_be_url_encoded", "period_type_tracks_daily_phase", "finish_time_sentinel_possible"]
+      "quirks": ["tag_path_param_must_be_url_encoded", "period_type_tracks_daily_phase"]
     },
     {
       "method": "GET",
@@ -102,7 +102,7 @@
       "responseShape": "paginated_items",
       "pagination": true,
       "status": "active",
-      "quirks": ["tag_path_param_must_be_url_encoded", "default_limit_observed_as_10", "season_id_is_sequential_integer"]
+      "quirks": ["tag_path_param_must_be_url_encoded", "default_limit_observed_as_10", "season_id_is_sequential_integer", "finish_time_sentinel_possible"]
     },
     {
       "method": "GET",

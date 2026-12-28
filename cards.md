@@ -178,6 +178,10 @@ The list index is the count required to go from API level `N+1` to `N+2`, where 
 | legendary | 1 → 8                    | 2, 4, 10, 20, 40, 80, 100, 100                                           |
 | champion  | 1 → 6                    | 5, 10, 20, 50, 100                                                       |
 
+**The epic and legendary rows each hold one value too many** (noticed 2026-12-27): 1 → 11 is ten steps and the epic row
+lists eleven counts; 1 → 8 is seven steps and the legendary row lists eight. Which count is wrong is not known, so do
+not total or index those two rows until they are read again from the wiki. The other three rows have the right number.
+
 (API levels are rarity-relative — see the normalization table earlier in this doc. A "common" maxes at API level 16, a
 "rare" at 14, etc., and they all reach normalized level 16.)
 

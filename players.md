@@ -489,7 +489,9 @@ reliably present.
 **Determining battle winner:** There is no explicit `winner` field. Use this order:
 
 1. If `boatBattleWon` exists, use it.
-2. Else if `team[0].trophyChange` exists, positive = win, negative = loss, zero = unresolved/draw.
+2. Else if `team[0].trophyChange` exists, is non-zero, and the two sides moved in opposite directions, positive = win,
+   negative = loss. Path of Legends takes rating from both players for a draw, so when the signs agree go on to the
+   crowns; see [Winner Inference](models/battles.md#winner-inference).
 3. Else if both sides have crowns, compare `team[0].crowns` vs `opponent[0].crowns`.
 4. Else treat the outcome as unresolved.
 
