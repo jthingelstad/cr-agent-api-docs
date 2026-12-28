@@ -206,20 +206,20 @@ Supercell-run global tournaments.
 
 Location lookups, regional rankings, global tournament rankings, and league seasons.
 
-| Endpoint                                                         | Description                        | Status                  |
-| ---------------------------------------------------------------- | ---------------------------------- | ----------------------- |
-| `GET /locations`                                                 | List all locations                 | Active                  |
-| `GET /locations/{locationId}`                                    | Single location by ID              | Active                  |
-| `GET /locations/{locationId}/rankings/players`                   | Player trophy rankings by location | Active (may be empty)   |
-| `GET /locations/{locationId}/rankings/clans`                     | Clan trophy rankings by location   | Active                  |
-| `GET /locations/{locationId}/rankings/clanwars`                  | Clan war rankings by location      | Active                  |
-| `GET /locations/{locationId}/pathoflegend/players`               | Ranked / Path of Legend rankings   | Active                  |
-| `GET /locations/global/rankings/tournaments/{tournamentTag}`     | Global tournament player rankings  | Active                  |
-| `GET /locations/global/seasons`                                  | List league seasons (YYYY-MM IDs)  | Active                  |
-| `GET /locations/global/seasonsV2`                                | List league seasons (extended)     | **Broken** (null data)  |
-| `GET /locations/global/seasons/{seasonId}`                       | Single league season               | Active                  |
-| `GET /locations/global/seasons/{seasonId}/rankings/players`      | Season trophy rankings             | **May return notFound** |
-| `GET /locations/global/pathoflegend/{seasonId}/rankings/players` | Season Ranked / Path of Legend     | Active                  |
+| Endpoint                                                         | Description                        | Status                 |
+| ---------------------------------------------------------------- | ---------------------------------- | ---------------------- |
+| `GET /locations`                                                 | List all locations                 | Active                 |
+| `GET /locations/{locationId}`                                    | Single location by ID              | Active                 |
+| `GET /locations/{locationId}/rankings/players`                   | Player trophy rankings by location | Active (may be empty)  |
+| `GET /locations/{locationId}/rankings/clans`                     | Clan trophy rankings by location   | Active                 |
+| `GET /locations/{locationId}/rankings/clanwars`                  | Clan war rankings by location      | Active                 |
+| `GET /locations/{locationId}/pathoflegend/players`               | Ranked / Path of Legend rankings   | Active                 |
+| `GET /locations/global/rankings/tournaments/{tournamentTag}`     | Global tournament player rankings  | Active                 |
+| `GET /locations/global/seasons`                                  | List league seasons (YYYY-MM IDs)  | Active                 |
+| `GET /locations/global/seasonsV2`                                | List league seasons (extended)     | **Broken** (null data) |
+| `GET /locations/global/seasons/{seasonId}`                       | Single league season               | Active                 |
+| `GET /locations/global/seasons/{seasonId}/rankings/players`      | Season trophy rankings             | **Broken** (notFound)  |
+| `GET /locations/global/pathoflegend/{seasonId}/rankings/players` | Season Ranked / Path of Legend     | Active                 |
 
 ### Leaderboards — [leaderboards.md](leaderboards.md)
 
