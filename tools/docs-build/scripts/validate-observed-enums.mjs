@@ -113,6 +113,26 @@ const RANKED_LEAGUES = [
 
 // Free-text claims that must survive a rewrite, keyed to the file that owns them.
 const OBSERVED_CLAIMS = [
+  [
+    "recipes/detect-battle-winner.md",
+    "the two sides moved in opposite directions",
+    "a Path of Legends draw takes rating from both players (observed 2026-09-22)",
+  ],
+  [
+    "players.md",
+    "the two sides moved in opposite directions",
+    "a Path of Legends draw takes rating from both players (observed 2026-09-22)",
+  ],
+  [
+    "models/battles.md",
+    "`trophyChange` appears on PvP, Path of Legend and `trail` Ladder battles",
+    "trail Ladder battles carry trophyChange (archived battles, March-September 2026)",
+  ],
+  [
+    "clans.md",
+    "Closed days of the whole season so far, not only this week",
+    "periodLogs in a section-4 payload carries every battle day back to the season start",
+  ],
   ["players.md", "| `quickplay`", "the quickplay battle type, observed 2026-11-07"],
   ["players.md", "**A challenge's run counter.**", "a challenge's wins counter in startingTrophies, observed 2026-10/11"],
   ["players.md", "`startingTrophies` is the player's wins so far in", "the run counter counts wins, observed 2026-10/11"],
